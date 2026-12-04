@@ -1,48 +1,45 @@
-# Acnelance Store
+# Acnelance Website
 
-Website thương hiệu và cửa hàng trải nghiệm gồm trang cửa hàng, chi tiết sản phẩm, giỏ hàng, thanh toán mẫu, kết quả đơn mẫu và thông tin mua hàng
+Website tĩnh của Acnelance: trang chủ, cửa hàng, trang chi tiết 2 sản phẩm dòng Purifying (Bước 1 Nước tẩy trang, Bước 2 Sữa rửa mặt) và trang chính sách. Nút mua dẫn sang Shopee Mall / TikTok Shop; web không nhận đơn trực tiếp.
 
 ## Chạy tại máy
 
 ```sh
+node scripts/build-site.mjs
 python3 -m http.server 4173 --directory dist
 ```
 
-Mở http://localhost:4173/cua-hang/
+Mở http://localhost:4173/
 
-## Dữ liệu mẫu
+## Cập nhật nội dung: chỉ sửa `dist/catalog.mjs`
 
-Cấu hình sản phẩm trong `dist/commerce-core.mjs`
+| Muốn đổi | Sửa ở đâu trong `catalog.mjs` |
+|---|---|
+| Link gian hàng Shopee Mall / TikTok Shop | `shops` |
+| Giá 100 ml / 200 ml, link mua riêng từng dung tích | `products[].variants` |
+| Ảnh sản phẩm (tối đa 10 ảnh) | `products[].image`, `products[].gallery` — đặt file trong `dist/assets/products/` |
+| Công dụng, thành phần, INCI, cách dùng, cảnh báo, HSD | `products[]` |
+| Giá và link combo | `combo` |
+| Mã voucher trong popup | `voucher.codes` (popup tự bật khi có mã; xem thử bằng `?voucher=preview`) |
+| Thông tin doanh nghiệp, link Bộ Công Thương | `company` |
 
-- Giá minh họa: 289000 VND
-- Phí giao hàng minh họa: 30000 VND
-- Dung tích có thông tin: 200 ml
-- Giỏ hàng giới hạn 10 sản phẩm cho trải nghiệm
-- COD là minh họa, chưa nhận tiền hoặc gửi đơn thật
+Ô để trống thì web hiện "Đang cập nhật" hoặc "Sắp mở bán". Các chỗ còn thiếu được đánh dấu `TODO`.
 
-Giỏ hàng chỉ lưu SKU và số lượng trong localStorage; kết quả đơn mẫu trong sessionStorage không chứa thông tin người nhận
-
-## Trước khi mở bán thật
-
-Cần giá và tồn kho chính thức, biểu phí giao hàng, chính sách đã xác nhận, hệ thống máy chủ nhận đơn và phương thức thanh toán
-
-Bản này là website tĩnh; đổi cờ cấu hình không tự bật nhận đơn hoặc xử lý thanh toán thật
-
-Không đặt API key, token, dữ liệu khách hàng hoặc tài khoản ngân hàng nhạy cảm trong JavaScript phía trình duyệt
-
-## Cập nhật giao diện chung
-
-Trang thương hiệu: `dist/index.html`, `dist/style.css`, `dist/app.js`
-
-Các trang cửa hàng dùng `dist/commerce.js` và `dist/commerce.css`; khung header/footer được sinh bởi `scripts/build-commerce.mjs`
-
-Sau khi sửa khung giao diện hoặc thông tin chung, chạy:
+Sau khi sửa, chạy lại:
 
 ```sh
-node scripts/build-commerce.mjs
-node --test tests/commerce.test.mjs
+node scripts/build-site.mjs
+node --test tests/site.test.mjs
 ```
 
-## Ảnh
+## Cấu trúc
 
-Ảnh sản phẩm và thành phần lấy từ guideline, cần thay ảnh gốc độ phân giải cao trước khi bán chính thức; banner kết cấu là hình minh họa
+- `dist/index.html`: nội dung trang chủ (Về Acnelance, Vấn đề về da, FAQ). Header, footer và khối sản phẩm được build chèn vào.
+- `dist/views.mjs`: giao diện dùng chung (header, footer, thẻ sản phẩm, combo, trang sản phẩm, chính sách).
+- `dist/shop.js`: tương tác (menu, chọn dung tích, ảnh, popup voucher). `dist/app.js`: hiệu ứng trang chủ.
+- `dist/style.css`, `dist/commerce.css`, `dist/site.css`: giao diện. `site.css` là phần bổ sung 12/2026.
+- `/gio-hang/`, `/thanh-toan/`, `/don-hang/` chuyển về `/cua-hang/` (đã bỏ giỏ hàng mẫu).
+
+## Quy tắc nội dung
+
+Theo Brand Guideline: không dùng "trị mụn", "điều trị", "sạch mụn", "trị thâm", "dược mỹ phẩm", "bác sĩ khuyên dùng", "lâm sàng", ảnh trước/sau, "sau X ngày"; không emoji; chỉ dùng họ màu xanh.
