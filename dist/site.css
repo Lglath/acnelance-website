@@ -1,0 +1,160 @@
+/* Bổ sung theo feedback 12/2026: menu theo dòng/routine, routine 2 bước, combo,
+   Về Acnelance, Vấn đề về da, khối pháp lý, voucher. Chỉ dùng họ màu xanh của Brand. */
+
+/* ---------- Header + menu Sản phẩm */
+.site-header .shop-logo img{object-fit:contain}
+.nav-group{position:relative;display:flex;align-items:center}
+.nav-group-trigger span{font-size:10px;margin-left:6px;color:#0752c1}
+.nav-panel{position:absolute;top:100%;left:50%;translate:-50% 6px;min-width:330px;padding:18px;border-radius:20px;background:#ffffffeb;backdrop-filter:blur(24px);border:1px solid #d4e5f1;box-shadow:0 24px 50px #0b2a5514;display:grid;gap:4px;opacity:0;visibility:hidden;transition:opacity .25s,translate .25s,visibility .25s;z-index:30}
+.nav-group:hover .nav-panel,.nav-group:focus-within .nav-panel{opacity:1;visibility:visible;translate:-50% 0}
+.nav-panel-label{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6a8296;padding:0 12px 8px;border-bottom:1px solid #e1edf6;margin-bottom:6px}
+#store-navigation .nav-panel a{display:block;min-height:0;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.4;white-space:normal}
+#store-navigation .nav-panel a:after{display:none}
+#store-navigation .nav-panel a:hover{background:#eaf4fc}
+.nav-panel a small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#0752c1;margin-bottom:2px}
+#store-navigation .nav-panel .nav-panel-all{color:#0752c1;font-size:13px;margin-top:4px}
+.nav-shop-mobile{display:none!important}
+.site-header .nav-cta{white-space:nowrap}
+@media(max-width:760px){
+  .nav-group{display:block}
+  .nav-group-trigger span{display:none}
+  .nav-panel{position:static;translate:none;opacity:1;visibility:inherit;min-width:0;padding:0 0 6px 14px;border:0;border-left:1px solid #c7deee;border-radius:0;background:none;box-shadow:none;backdrop-filter:none}
+  .nav-group:hover .nav-panel,.nav-group:focus-within .nav-panel{translate:none}
+  .nav-panel-label{display:none}
+  #store-navigation .nav-panel a{padding:8px 0;font-size:14px}
+  .nav-shop-mobile{display:flex!important}
+}
+
+/* ---------- Ảnh sản phẩm chưa có */
+.product-placeholder{width:100%;height:100%;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px;background:radial-gradient(circle at 50% 35%,#ffffff 0%,#e4f2fc 45%,#cfe6fa 100%)}
+.product-placeholder img{width:96px;height:auto;opacity:.85}
+.product-placeholder span{font-family:'Be Vietnam Pro',sans-serif;font-size:20px;color:#0b2a55;letter-spacing:-.02em}
+.product-placeholder small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#52718c}
+.product-placeholder-large{aspect-ratio:1}
+
+/* ---------- Routine 2 bước */
+.routine-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
+.routine-arrow{align-self:center;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid #b9d6ea;background:#fff;color:#0752c1;font-size:22px}
+.routine-card{display:flex;flex-direction:column}
+.routine-card .product-card-body{display:flex;flex-direction:column;flex:1}
+.routine-card .product-card-body h2,.routine-card .product-card-body h3{font-size:26px;margin:13px 0;line-height:1.25}
+.routine-card .price-row{margin-top:auto}
+.price-pending{font-size:15px!important;color:#52718c!important;font-weight:500!important}
+.buy-buttons{display:grid;gap:10px;margin-top:18px}
+.buy-buttons.compact{grid-template-columns:1fr 1fr}
+.buy-buttons.compact .store-button{font-size:12px;padding:11px 16px;min-height:46px;gap:10px;margin:0}
+.store-button.is-pending{cursor:default;background:#e8f1f8;border-color:#d0e2ef;color:#6a8296;translate:none!important;box-shadow:none!important}
+.catalog-line{font-size:12px;color:#0b2a55;font-weight:500}
+.shop-note{font-size:12px;color:#6a8296;margin-top:24px}
+@media(max-width:900px){
+  .routine-grid{grid-template-columns:1fr}
+  .routine-arrow{justify-self:center;rotate:90deg}
+}
+@media(max-width:480px){.buy-buttons.compact{grid-template-columns:1fr}}
+
+/* ---------- Combo */
+.combo-block{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:34px;align-items:center;margin:34px 0 0;padding:34px;border-radius:26px;background:linear-gradient(110deg,#e4f2fc,#cfe6fa);border:1px solid #c9deed}
+.combo-copy h2{font-size:clamp(26px,2.4vw,34px);margin:14px 0}
+.combo-copy p{font-size:13px;margin:0}
+.combo-steps{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:12px}
+.combo-steps li:not(.combo-plus){flex:1}
+.combo-steps a{display:block;padding:18px;border-radius:18px;background:#ffffffb8;border:1px solid #fff;transition:background .25s}
+.combo-steps a:hover{background:#fff}
+.combo-steps li.current a{border-color:#0752c1;background:#fff}
+.combo-steps span{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#0752c1}
+.combo-steps strong{display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:19px;color:#0b2a55;margin:4px 0}
+.combo-steps small{font-size:11px;color:#52718c;line-height:1.4;display:block}
+.combo-plus{color:#0752c1;font-size:20px}
+.combo-buy{display:grid;gap:10px}
+.combo-buy strong{font-size:13px;color:#0b2a55;font-weight:500}
+.combo-buy small{font-size:11px;color:#52718c}
+.combo-buy .store-button{margin:0;font-size:12px}
+@media(max-width:1000px){.combo-block{grid-template-columns:1fr;padding:26px}}
+@media(max-width:520px){.combo-steps{flex-direction:column;align-items:stretch}.combo-plus{align-self:center;rotate:90deg}}
+
+/* ---------- Trang sản phẩm */
+.variant-choice{flex-wrap:wrap}
+.variant-choice button{flex-direction:column;align-items:flex-start;gap:2px!important;background:#fff!important;border-color:#cbdfea!important;color:#0b2a55!important;min-width:120px}
+.variant-choice button small{font-size:11px;color:#52718c}
+.variant-choice button[aria-pressed=true]{border-color:#0752c1!important;background:#eaf4fc!important;color:#0752c1!important;box-shadow:inset 0 0 0 1px #0752c1}
+.pdp-grid+.combo-block{margin-top:60px}
+.inci-block{margin-top:22px;padding:20px;border-radius:16px;border:1px dashed #b9d6ea;background:#fff}
+.inci-block p{font-size:12px!important;letter-spacing:.02em;line-height:1.8;color:#33475b!important;margin:10px 0 0}
+.pdp-accordion-content .ingredient-cards{grid-template-columns:repeat(2,1fr)}
+.pdp-accordion-content .pdp-steps li p{font-size:14px;margin-top:10px}
+@media(max-width:760px){.pdp-accordion-content .ingredient-cards{grid-template-columns:1fr}}
+
+/* ---------- Trang chủ: Về Acnelance */
+.about-lead{font-size:15px;color:#0b2a55;margin:30px 0 16px}
+.name-origin{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.name-origin article{padding:24px;border-radius:20px;background:#ffffffb3;border:1px solid #fff;box-shadow:0 10px 30px #0752c10a}
+.name-word{display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:30px;color:#0752c1;letter-spacing:-.03em;margin-bottom:8px}
+.name-origin p{font-size:13px;margin:0}
+.philosophy-block{margin-top:80px;display:grid;grid-template-columns:.7fr 1.5fr;gap:8%}
+.block-head h3{font-size:clamp(24px,2.4vw,34px);margin-top:14px}
+.principle-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.principle-grid li{padding:24px;border-radius:20px;border:1px solid #d4e5f1;background:#fff}
+.principle-grid span{font-size:11px;color:#80a9c8;letter-spacing:.1em}
+.principle-grid h4{font-family:'Be Vietnam Pro',sans-serif;font-weight:500;font-size:18px;color:#0b2a55;margin:10px 0 8px;letter-spacing:-.02em;line-height:1.35}
+.principle-grid p{font-size:13px;margin:0}
+.values-block{grid-template-columns:1fr;gap:28px}
+.value-grid{margin:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.value-grid>div{padding:20px;border-top:2px solid #0752c1;background:#eff7fd;border-radius:0 0 16px 16px}
+.value-grid dt{font-family:'Be Vietnam Pro',sans-serif;font-size:17px;color:#0b2a55;margin-bottom:8px}
+.value-grid dd{margin:0;font-size:12px;line-height:1.7}
+@media(max-width:1100px){.value-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){
+  .name-origin,.principle-grid{grid-template-columns:1fr}
+  .philosophy-block{grid-template-columns:1fr;gap:24px;margin-top:56px}
+  .value-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){.value-grid{grid-template-columns:1fr}}
+
+/* ---------- Trang chủ: Danh mục + Vấn đề về da */
+.catalog-home{background:linear-gradient(180deg,#f7fafc,#e4f2fc)}
+.catalog-home .section-title h2,.concerns .section-title h2{margin-top:16px}
+.concern-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.concern-card{display:flex;flex-direction:column;padding:26px;border-radius:22px;background:#fff;border:1px solid #d4e5f1}
+.concern-index{font-size:11px;color:#80a9c8;letter-spacing:.1em}
+.concern-card h3{font-size:21px;margin:12px 0;line-height:1.35}
+.concern-card>p{font-size:13px}
+.concern-tip{margin-top:auto;padding:16px;border-radius:14px;background:#eff7fd;margin-bottom:18px}
+.concern-tip strong{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#0752c1;font-weight:500}
+.concern-tip p{font-size:12px;margin:6px 0 0}
+.concern-card .text-link{gap:12px;align-self:flex-start}
+.concern-note{font-size:12px;color:#6a8296;margin:24px 0 0}
+@media(max-width:1100px){.concern-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.concern-grid{grid-template-columns:1fr}}
+
+/* ---------- Khối pháp lý */
+.company-block{display:grid;gap:6px;padding:26px 0;border-top:1px solid #ffffff22}
+.company-block strong{font-size:13px;letter-spacing:.04em}
+.company-block>span{font-size:11px;opacity:.75}
+.company-block dl{display:grid;grid-template-columns:repeat(5,auto);gap:10px 28px;margin:12px 0 0}
+.company-block dt{font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.company-block dd{margin:3px 0 0;font-size:12px;line-height:1.6}
+.company-block a{text-decoration:underline;text-underline-offset:3px}
+.moit-badge{justify-self:start;margin-top:10px;font-size:11px;border:1px solid currentColor;border-radius:100px;padding:6px 14px;text-decoration:none!important}
+.site-footer .footer-company{color:inherit}
+.policy-company{padding:24px;border:1px solid #d4e5f1;border-radius:20px;background:#fff;color:#33475b}
+.policy-company strong{color:#0b2a55}
+.policy-company dl{grid-template-columns:1fr 1fr}
+.footer-bottom a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1000px){.company-block dl{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.company-block dl,.policy-company dl{grid-template-columns:1fr}}
+
+/* ---------- Popup voucher */
+.voucher-dialog{width:min(460px,calc(100% - 32px));border:0;border-radius:28px;padding:34px;background:linear-gradient(160deg,#ffffff,#e4f2fc);color:#33475b;box-shadow:0 30px 80px #0b2a5533}
+.voucher-dialog::backdrop{background:#0b2a5566;backdrop-filter:blur(4px)}
+.voucher-dialog h2{font-size:30px;margin:12px 0 10px}
+.voucher-dialog>p{font-size:13px}
+.voucher-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:50%;border:1px solid #c9deed;background:#fff;color:#0752c1;font-size:20px}
+.voucher-codes{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.voucher-codes li{padding:18px;border-radius:18px;border:1px dashed #8ec3f0;background:#fff;display:grid;gap:6px}
+.voucher-platform{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#0752c1}
+.voucher-codes code{font-family:'Be Vietnam Pro',sans-serif;font-size:22px;color:#0b2a55;letter-spacing:.04em}
+.voucher-codes small{font-size:12px;color:#52718c}
+.voucher-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.voucher-actions .store-button{min-height:42px;padding:9px 16px;font-size:12px;margin:0;gap:12px}
+.voucher-expiry,.voucher-fineprint{font-size:11px!important;color:#6a8296;margin:12px 0 0}
+.inci-block p{max-width:none!important}
