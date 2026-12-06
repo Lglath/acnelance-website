@@ -93,7 +93,7 @@ function showVoucher(preview) {
     const shop = shops[c.platform];
     const url = shop?.url;
     return `<li><span class="voucher-platform">${esc(shop?.label || c.platform)}</span><code>${esc(c.code)}</code>${c.note ? `<small>${esc(c.note)}</small>` : ''}<div class="voucher-actions"><button type="button" class="store-button secondary" data-copy="${esc(c.code)}">Sao chép mã</button>${url ? `<a class="store-button" href="${esc(url)}" target="_blank" rel="noopener">Tới ${esc(shop.label)} <span>↗</span></a>` : ''}</div></li>`;
-  }).join('')}</ul>${voucher.expires ? `<p class="voucher-expiry">${esc(voucher.expires)}</p>` : ''}<p class="voucher-fineprint">Mã áp dụng theo điều kiện của từng gian hàng.</p>`;
+  }).join('')}</ul>${voucher.expires ? `<p class="voucher-expiry">${esc(voucher.expires)}</p>` : ''}<p class="voucher-fineprint">${voucher.demo ? 'Mã minh họa, chưa áp dụng. Mã chính thức sẽ được cập nhật khi gian hàng mở bán.' : 'Mã áp dụng theo điều kiện của từng gian hàng.'}</p>`;
   document.body.append(dialog);
   const close = () => { dialog.close(); storage('set', String(Date.now())); };
   $('.voucher-close', dialog).addEventListener('click', close);

@@ -158,3 +158,8 @@
 .voucher-actions .store-button{min-height:42px;padding:9px 16px;font-size:12px;margin:0;gap:12px}
 .voucher-expiry,.voucher-fineprint{font-size:11px!important;color:#6a8296;margin:12px 0 0}
 .inci-block p{max-width:none!important}
+/* 12/2026 v2: mô tả ngắn + khối thành phần riêng trên trang sản phẩm */
+.pdp-short{margin:48px 0 24px;max-width:760px}
+.pdp-short p{font-size:1.125rem;line-height:1.7;margin:.5rem 0 0}
+.pdp-ingredients{margin:56px 0 24px}
+.pdp-ingredients h2{margin:.4rem 0 1.25rem}
