@@ -16,9 +16,11 @@ export const voucher = Object.freeze({
   title: 'Quà chào bạn mới',
   description: 'Dùng mã khi đặt Acnelance trên Shopee Mall hoặc TikTok Shop',
   expires: '',                                   // ví dụ: 'Hạn dùng đến 31/12/2026'
+  // DEMO 12/2026: mã minh họa để xem popup. Thay bằng mã thật khi có.
+  demo: true,
   codes: [
-    { platform: 'shopee', code: '', note: '' },  // TODO: mã Shopee, ví dụ note 'Giảm 20.000 ₫ cho đơn từ 199.000 ₫'
-    { platform: 'tiktok', code: '', note: '' }   // TODO: mã TikTok Shop
+    { platform: 'shopee', code: 'ACNELANCE20', note: 'Mã minh họa · Giảm 20.000 ₫ cho đơn từ 199.000 ₫' },
+    { platform: 'tiktok', code: 'ACNETIKTOK20', note: 'Mã minh họa · Giảm 20.000 ₫ cho đơn từ 199.000 ₫' }
   ]
 });
 
@@ -44,11 +46,12 @@ export const products = Object.freeze([
     subtitle: 'Nước tẩy trang micellar gốc đường cho da dầu mụn',
     short: 'Làm sạch lớp trang điểm, kem chống nắng, dầu thừa và bụi bẩn ở bước đầu tiên của routine',
     chips: ['Micellar gốc đường', 'Không cồn', 'Không hương liệu'],
-    image: '',                                   // TODO: ảnh chai, ví dụ '/assets/products/ntt-01.webp'
-    gallery: [],                                 // TODO: tối đa 10 ảnh thông tin
+    image: '/assets/products/ntt-01.webp',
+    gallery: [2, 3, 4, 5, 6, 7, 8].map(n => `/assets/products/ntt-0${n}.webp`),
+    // Giá tạm (12/2026), đổi khi có giá chính thức
     variants: [
-      { size: '100 ml', price: null, links: { shopee: '', tiktok: '' } },
-      { size: '200 ml', price: null, links: { shopee: '', tiktok: '' } }
+      { size: '100 ml', price: 149000, links: { shopee: '', tiktok: '' } },
+      { size: '200 ml', price: 249000, links: { shopee: '', tiktok: '' } }
     ],
     benefits: [
       'Làm sạch lớp trang điểm, kem chống nắng vùng mặt, mắt và môi',
@@ -89,9 +92,10 @@ export const products = Object.freeze([
     chips: ['Gel trong', 'Bọt mịn', 'Low pH'],
     image: '/assets/hero.webp',                  // TODO: thay ảnh bao bì mới
     gallery: ['/assets/texture-editorial.png', '/assets/ingredients.webp'],
+    // Giá tạm (12/2026), đổi khi có giá chính thức
     variants: [
-      { size: '100 ml', price: null, links: { shopee: '', tiktok: '' } },
-      { size: '200 ml', price: null, links: { shopee: '', tiktok: '' } }
+      { size: '100 ml', price: 169000, links: { shopee: '', tiktok: '' } },
+      { size: '200 ml', price: 289000, links: { shopee: '', tiktok: '' } }
     ],
     benefits: [
       'Làm sạch da, bụi bẩn, dầu thừa và sợi bã nhờn',
@@ -126,7 +130,7 @@ export const products = Object.freeze([
 export const combo = Object.freeze({
   name: 'Bộ đôi Purifying: Tẩy trang + Làm sạch',
   note: 'Routine 2 bước cho da dầu mụn, dùng mỗi tối',
-  price: null,                                   // TODO: giá combo
+  price: 499000,                                 // Giá tạm: NTT 200 ml + SRM 200 ml
   links: { shopee: '', tiktok: '' }              // TODO: link combo trên sàn
 });
 
